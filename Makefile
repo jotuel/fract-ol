@@ -16,7 +16,7 @@ TARGET_REPO = https://github.com/codam-coding-college/MLX42.git
 INCLUDE_DIRS = libft
 INCLUDE = Makefile
 HEADERS	:= -Iinclude -IMLX42/include/MLX42
-CFLAGS = -Wall -Wextra -Werror -O3 -ffast-math -flto $(HEADERS) -fopenmp
+CFLAGS = -Wall -Wextra -Werror -O3 -ffast-math -flto -march=native $(HEADERS)
 MLX	:= MLX42
 LIBS	:= -L $(MLX)/build -lmlx42 -L libft -lft -ldl -lglfw -pthread -lm
 SRC = fractol.c \
@@ -44,7 +44,6 @@ $(MLX):
 
 clean:
 	$(MAKE) libft clean
-	$(MAKE) $(MLX)/build clean
 	rm -f $(OBJ)
 fclean: clean
 	$(MAKE) libft fclean

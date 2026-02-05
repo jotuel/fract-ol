@@ -34,3 +34,18 @@ int case_4(double t, double p, double v)
     fmin(fmax(255 * p + 0.5, 0), 255),
     fmin(fmax(255 * v + 0.5, 0), 255), 0xFF);
 }
+
+void argument_count(int argc)
+{
+    if (argc != 2 && argc != 4)
+    {
+        ft_printf("%s\n", USAGE);
+        exit(EXIT_SUCCESS);
+    }
+}
+
+void	ft_error(void)
+{
+	perror("fail");
+	exit(EXIT_FAILURE);
+}

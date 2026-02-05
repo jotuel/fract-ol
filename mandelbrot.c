@@ -7,7 +7,7 @@
 /*   By: jtuomi <jtuomi@student.hive.fi>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/22 14:02:32 by jtuomi            #+#    #+#             */
-/*   Updated: 2025/02/12 11:48:56 by marvin           \__/    i               */
+/*   Updated: 2025/02/12 13:42:23 by marvin           \__/    i               */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,27 +69,26 @@ static int calculate_values(t_mandelbrot *mb,
     {
         mb->de = 2 * z * log(cabs(z)) / dc;
         mb->hue = fmod(1 + carg(mb->de) / (2 * M_PI), 1);
-        mb->sat = 0.25;
-        mb->val = tanh(cabs(mb->de) / mb->px / mb->aa);
+        mb->sat = 1;
+        mb->val = 1;//tanh(cabs(mb->de) / mb->px);
         return hsv2rgba(mb->hue, mb->sat, mb->val);
     }
     else
         return (-1);
 }
 
-static void mandelbrot_set(t_mandelbrot *mb, int w, int h)
+static void mandelbrot_set(t_mandelbrot *mb, float w, float h)
 {
     double y;
     double x;
 
-
-    while(mb->w > w)
+    while(mb->image->width > w)
     {
-        y = (mb->h / 2. - (w + mb->x + 0.5)) / (mb->h / 2.) * RADIUS;
-        while(mb->h > h)
+        x = (4. * w  / mb->image->height - 2.) + mb->x;
+        while(mb->image->height > h)
         {
-            x = (h + mb->y + 0.5 - mb->w / 2.) / (mb->h / 2.) * RADIUS;
-            mb->c = x * mb->zoom + I * (y * mb->zoom);
+            y = (4. * h / mb->image->width - 2.) + mb->y;
+            mb->c = x * mb->zoom + I * y * mb->zoom;
             mlx_put_pixel(mb->image, w, h, calculate_values(mb, mb->c, 0, 0));
             h++;
         }
@@ -100,16 +99,12 @@ static void mandelbrot_set(t_mandelbrot *mb, int w, int h)
 
 void mandelbrot_initialize(void *param)
 {
-    t_mandelbrot* mandelbrot;
+    t_mandelbrot* mb;
 
-    mandelbrot = param;
-    mandelbrot->aa = 1;
-    mandelbrot->w = mandelbrot->image->width;
-    mandelbrot->h = mandelbrot->image->height;
-    mandelbrot->px = RADIUS / mandelbrot->w / 2;
-    mandelbrot->radius = RADIX;
-    mandelbrot->iter = ITERATIONS;
-    mandelbrot->as_rat = (double)mandelbrot->image->width / (double)mandelbrot->image->height;
-    printf("x:%f y:%f", mandelbrot->x, mandelbrot->y);
-    mandelbrot_set(mandelbrot, 0, 0);
+    mb = param;
+    mb->px = RADIUS / mb->image->width / 2;
+    mb->radius = RADIX;
+    mb->iter = ITERATIONS;
+    mb->as_rat = (double)mb->image->width / mb->image->height;
+    mandelbrot_set(mb, 0, 0);
 }

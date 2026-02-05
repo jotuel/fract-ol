@@ -29,28 +29,26 @@
 # define RADIUS 2.0
 # define RADIX 625
 # define FITERATIONS 10000000
+# define USAGE "Usage: ./fractol [fern | julia <r> <i> | mandelbrot]"
 
 typedef struct s_fractol
 {
 	mlx_t			*mlx;
+	mlx_image_t		*image;
 	double complex	c;
 	double complex	z;
 	double complex  dc;
 	double complex  de;
-	double zoom;
+	double          zoom;
 	double			radius;
-	double val;
-	double hue;
-	double sat;
-	double px;
-	double x;
-	double y;
-	mlx_image_t		*image;
-	int				as_rat;
+	double          val;
+	double          hue;
+	double          sat;
+	double          px;
+	double			as_rat;
+	double          x;
+	double          y;
 	int				iter;
-	int             w;
-	int             h;
-	int aa;
 }					t_fractol;
 
 typedef t_fractol	t_mandelbrot;
@@ -73,7 +71,6 @@ void				ft_error(void);
 void				ft_hook(void *param);
 void				my_keyhook(mlx_key_data_t keydata, void *param);
 void				argument_count(int argc);
-void				my_scrollhook(double xdelta, double ydelta, void *param);
 void				fern_initialize(void *param);
 void				julia_initialize(void *param);
 void				mlx_scroll_hook(mlx_t *mlx, mlx_scrollfunc func,

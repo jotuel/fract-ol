@@ -26,6 +26,8 @@ static t_julia *jules(int argc, char **argv, mlx_image_t *img, mlx_t *mlx)
     return (&jules);
 }
 
+void				my_scrollhook(double xdelta, double ydelta, void *mlx);
+
 static t_mandelbrot *mandelbrot(mlx_image_t *img, mlx_t *mlx)
 {
     static t_mandelbrot mandelbrot;
@@ -33,10 +35,9 @@ static t_mandelbrot *mandelbrot(mlx_image_t *img, mlx_t *mlx)
     mandelbrot.image = img;
     mandelbrot.mlx = mlx;
     mandelbrot.zoom = 1.;
-    mandelbrot.x = 0;
-    mandelbrot.y = 0;
     mlx_scroll_hook(mlx, &my_scrollhook, &mandelbrot);
     mlx_key_hook(mlx, &my_keyhook, &mandelbrot);
+    mlx_loop_hook(mlx, &ft_hook, &mandelbrot);
     return &mandelbrot;
 }
 
