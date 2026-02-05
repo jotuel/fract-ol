@@ -77,12 +77,12 @@ void				mlx_scroll_hook(mlx_t *mlx, mlx_scrollfunc func,
 						void *param);
 void				mandelbrot_initialize(void *param);
 
-inline int	get_rgba(int r, int g, int b, int a)
+static inline int	get_rgba(int r, int g, int b, int a)
 {
 	return (r << 24 | g << 16 | b << 8 | a);
 }
 
-inline double	cnorm(double complex z)
+static inline double	cnorm(double complex z)
 {
 	return (creal(z) * creal(z) + cimag(z) * cimag(z));
 }

@@ -12,6 +12,14 @@
 
 #include "fractol.h"
 #include "MLX42/include/MLX42/MLX42.h"
+#include <emscripten/html5.h>
+#include <emscripten/emscripten.h>
+
+mlx_t		*mlx;
+
+void emscripten_main_loop() {
+    mlx_loop(mlx);
+}
 
 static t_julia *jules(int argc, char **argv, mlx_image_t *img, mlx_t *mlx)
 {
@@ -43,10 +51,8 @@ static t_mandelbrot *mandelbrot(mlx_image_t *img, mlx_t *mlx)
 
 int	main(int argc, char *argv[])
 {
-	mlx_t		*mlx;
 	mlx_image_t	*img;
 
-    argument_count(argc);
 	mlx = mlx_init(WIDTH, HEIGHT, "Fract'Ol", true);
 	if (!mlx)
 		ft_error();
@@ -58,8 +64,8 @@ int	main(int argc, char *argv[])
 		mlx_loop_hook(mlx, &fern_initialize, img);
 	else if (!ft_strncmp(argv[1], "julia", 6))
 		mlx_loop_hook(mlx, &julia_initialize, jules(argc, argv, img, mlx));
-	else if (!ft_strncmp(argv[1], "mandelbrot", 11))
+	else
 		mlx_loop_hook(mlx, &mandelbrot_initialize, mandelbrot(img, mlx));
-	mlx_loop(mlx);
+    emscripten_set_main_loop(emscripten_main_loop, 0, true);
 	mlx_terminate(mlx);
 }

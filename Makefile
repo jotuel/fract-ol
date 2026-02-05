@@ -35,11 +35,11 @@ $(NAME): mlx libft/libft.a $(OBJ)
 %.o: %.c
 	$(CC) $(CFLAGS) -o $@ -c $<
 libft/libft.a:
-	$(MAKE) libft all supp
+	emmake $(MAKE) libft all supp
 mlx: $(MLX)
 $(MLX):
 	git clone $(TARGET_REPO) $@
-	cmake $(MLX) -B $(MLX)/build
+	emcmake cmake $(MLX) -B $(MLX)/build
 	$(MAKE) $(MLX)/build -j4
 
 clean:

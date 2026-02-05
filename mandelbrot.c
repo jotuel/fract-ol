@@ -12,7 +12,6 @@
 /* ************************************************************************** */
 
 #include "fractol.h"
-#include <omp.h>
 
 static inline int case_default(double val, double p, double q)
 {
